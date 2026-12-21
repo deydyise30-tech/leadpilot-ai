@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 
 function redirectWithMessage(path: string, key: "error" | "message", message: string): never {
@@ -34,11 +35,16 @@ export async function signUp(formData: FormData) {
   }
 
   const supabase = await createClient();
+  const origin = (await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL;
+  if (!origin) {
+    redirectWithMessage("/signup", "error", "The application URL is not configured. Please contact the administrator.");
+  }
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: new URL("/auth/confirm", process.env.NEXT_PUBLIC_SITE_URL ?? "https://leadpilot-ai-deydyise30-tech.vercel.app").toString(),
+      emailRedirectTo: new URL("/auth/confirm", origin).toString(),
     },
   });
 
