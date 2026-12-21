@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
+import { Check, MapPin, Phone, Plus, Search, Star, Globe2, MapPinned } from "lucide-react";
 import { saveLead, searchPlaces } from "./actions";
 import type { PlaceResult, SearchState } from "./types";
 
@@ -25,9 +26,9 @@ function SaveButton({ place }: { place: PlaceResult }) {
         type="button"
         onClick={handleSave}
         disabled={saved || pending}
-        className="rounded-lg border border-violet-400/30 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/25 disabled:cursor-not-allowed disabled:opacity-60"
+        className="lp-button lp-button-secondary border-violet-300/20 bg-violet-400/[0.08] text-violet-100 hover:bg-violet-400/[0.14]"
       >
-        {pending ? "Saving…" : saved ? "✓ Saved" : "＋ Save lead"}
+        {pending ? "Saving…" : saved ? <><Check size={14} /> Saved</> : <><Plus size={14} /> Save lead</>}
       </button>
       {message && <span role="status" className="max-w-36 text-right text-[10px] text-slate-400">{message}</span>}
     </div>
@@ -42,18 +43,18 @@ export default function SearchForm() {
       <form action={formAction} className="lp-card p-5 sm:p-6">
         <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
           <label className="block">
-            <span className="mb-2 block text-xs font-semibold text-slate-300">Business type</span>
+            <span className="lp-label">Business type</span>
             <input
               name="category"
               required
               minLength={2}
               maxLength={100}
               placeholder="e.g. dentists, gyms, restaurants"
-              className="w-full rounded-xl border border-white/10 bg-[#0b1220] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/10"
+              className="lp-input"
             />
           </label>
           <label className="block">
-            <span className="mb-2 block text-xs font-semibold text-slate-300">Location</span>
+            <span className="lp-label inline-flex items-center gap-1.5"><MapPin size={13} />Location</span>
             <input
               name="location"
               required
@@ -66,9 +67,9 @@ export default function SearchForm() {
           <button
             type="submit"
             disabled={pending}
-            className="rounded-xl bg-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-400 disabled:cursor-wait disabled:opacity-60"
+            className="lp-button lp-button-primary min-w-40"
           >
-            {pending ? "Searching…" : "Find businesses"}
+            {pending ? "Searching…" : <><Search size={16} /> Find businesses</>}
           </button>
         </div>
         <p className="mt-3 text-[11px] leading-5 text-slate-500">Searches Google Maps business listings. Each search returns up to 20 matches.</p>
@@ -99,10 +100,10 @@ export default function SearchForm() {
                 <h3 className="font-semibold text-white">{place.name}</h3>
                 {place.address && <p className="mt-1 text-xs leading-5 text-slate-400">{place.address}</p>}
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400">
-                  {place.phone && <span>☎ {place.phone}</span>}
-                  {place.rating !== null && <span>★ {place.rating.toFixed(1)}{place.ratingCount !== null ? ` (${place.ratingCount.toLocaleString()} reviews)` : ""}</span>}
-                  {place.website && <a href={place.website} target="_blank" rel="noreferrer" className="text-violet-300 hover:text-violet-200">Visit website ↗</a>}
-                  {place.mapsUrl && <a href={place.mapsUrl} target="_blank" rel="noreferrer" className="text-violet-300 hover:text-violet-200">Google Maps ↗</a>}
+                  {place.phone && <span className="inline-flex items-center gap-1.5"><Phone size={13} />{place.phone}</span>}
+                  {place.rating !== null && <span className="inline-flex items-center gap-1.5"><Star size={13} className="text-amber-300" />{place.rating.toFixed(1)}{place.ratingCount !== null ? ` (${place.ratingCount.toLocaleString()} reviews)` : ""}</span>}
+                  {place.website && <a href={place.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-violet-300 hover:text-violet-200"><Globe2 size={13} />Visit website</a>}
+                  {place.mapsUrl && <a href={place.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-violet-300 hover:text-violet-200"><MapPinned size={13} />Google Maps</a>}
                 </div>
               </div>
               <SaveButton place={place} />
