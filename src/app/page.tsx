@@ -1,14 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
-
-const navigation = [
-  { label: "Overview", icon: "◫", href: "/", active: true },
-  { label: "Find leads", icon: "⌕", href: "/find-leads", active: false },
-  { label: "Website audits", icon: "◎", href: "/audits", active: false },
-  { label: "Prospects", icon: "♧", href: "/prospects", active: false },
-];
+import AppSidebar from "@/components/app-sidebar";
 
 const stats = [
   { label: "Leads discovered", value: "—", note: "Your lead pipeline starts here", icon: "⌕" },
@@ -25,57 +17,10 @@ export default async function Home() {
   }
 
   return (
-    <main className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="flex flex-col border-b border-white/10 bg-[#0c1220]/80 px-5 py-5 lg:min-h-screen lg:border-b-0 lg:border-r">
-        <Link href="/" className="flex items-center gap-3 px-2 no-underline">
-          <span className="grid size-10 place-items-center rounded-xl bg-violet-500 text-lg font-black text-white shadow-lg shadow-violet-950/40">L</span>
-          <span>
-            <span className="block text-base font-bold tracking-tight text-white">LeadPilot <span className="text-violet-300">AI</span></span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Prospecting workspace</span>
-          </span>
-        </Link>
+    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <AppSidebar active="overview" email={user.email} />
 
-        <div className="mt-10 hidden text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 lg:block">Workspace</div>
-        <nav aria-label="Main navigation" className="mt-3 flex gap-2 overflow-x-auto lg:flex-col">
-          {navigation.map((item) => {
-            const className = `flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${item.active ? "bg-violet-500/15 font-semibold text-violet-200 ring-1 ring-inset ring-violet-400/20" : item.href ? "text-slate-400 hover:bg-white/5 hover:text-white" : "cursor-not-allowed text-slate-600"}`;
-            const content = (
-              <>
-                <span className="w-5 text-center text-lg">{item.icon}</span>
-                {item.label}
-                {item.label === "Find leads" && <span className="ml-auto rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[9px] font-bold text-violet-200">NEW</span>}
-              </>
-            );
-            return item.href ? (
-              <Link key={item.label} href={item.href} aria-current={item.active ? "page" : undefined} className={className}>{content}</Link>
-            ) : (
-              <span key={item.label} aria-disabled="true" className={className}>{content}</span>
-            );
-          })}
-        </nav>
-
-        <div className="mt-auto hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 lg:block">
-          <div className="text-xs font-semibold text-white">Your workspace is ready</div>
-          <p className="mt-2 text-xs leading-5 text-slate-400">We’re laying the foundation for a smarter way to find and qualify prospects.</p>
-          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-1/4 rounded-full bg-violet-400" />
-          </div>
-          <div className="mt-2 text-[10px] text-slate-500">Setup in progress</div>
-        </div>
-
-        <div className="mt-5 hidden items-center gap-3 border-t border-white/10 pt-5 lg:flex">
-          <div className="grid size-9 place-items-center rounded-full bg-slate-700 text-xs font-bold text-slate-200">LP</div>
-          <div className="min-w-0">
-            <div className="text-xs font-semibold text-slate-200">My workspace</div>
-            <div className="max-w-[150px] truncate text-[10px] text-slate-500">{user.email}</div>
-          </div>
-          <form action={signOut} className="ml-auto">
-            <button type="submit" className="text-[10px] font-semibold text-slate-400 hover:text-white">Sign out</button>
-          </form>
-        </div>
-      </aside>
-
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+      <main className="mx-auto w-full min-w-0 max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-xs font-medium text-violet-300">WORKSPACE / OVERVIEW</div>
@@ -144,7 +89,7 @@ export default async function Home() {
           <span>LeadPilot AI · New platform foundation</span>
           <span>Your prospecting workspace</span>
         </footer>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }
