@@ -7,7 +7,7 @@ const navigation = [
   { label: "Overview", icon: "◫", href: "/", active: true },
   { label: "Find leads", icon: "⌕", href: "/find-leads", active: false },
   { label: "Website audits", icon: "◎", href: null, active: false },
-  { label: "Prospects", icon: "♧", href: null, active: false },
+  { label: "Prospects", icon: "♧", href: "/prospects", active: false },
 ];
 
 const stats = [
