@@ -6,7 +6,7 @@ import { signOut } from "@/app/auth/actions";
 const navigation = [
   { label: "Overview", icon: "◫", href: "/", active: true },
   { label: "Find leads", icon: "⌕", href: "/find-leads", active: false },
-  { label: "Website audits", icon: "◎", href: null, active: false },
+  { label: "Website audits", icon: "◎", href: "/audits", active: false },
   { label: "Prospects", icon: "♧", href: "/prospects", active: false },
 ];
 
@@ -44,7 +44,6 @@ export default async function Home() {
                 <span className="w-5 text-center text-lg">{item.icon}</span>
                 {item.label}
                 {item.label === "Find leads" && <span className="ml-auto rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[9px] font-bold text-violet-200">NEW</span>}
-                {!item.href && <span className="ml-auto text-[9px] uppercase tracking-wide">Soon</span>}
               </>
             );
             return item.href ? (
@@ -112,8 +111,8 @@ export default async function Home() {
               {[
                 ["01", "Application and account foundation", "Complete — production deployment and Supabase sign-in"],
                 ["02", "Business discovery", "In progress — Google Places search and saved leads"],
-                ["03", "Prospect management", "Next — review and organize your saved leads"],
-                ["04", "Website intelligence", "Planned — performance insights and audit reports"],
+                ["03", "Prospect management", "Available — review saved leads and launch website audits"],
+                ["04", "Website intelligence", "Now available — mobile PageSpeed and Lighthouse audit reports"],
               ].map(([number, title, description], index) => (
                 <div key={number} className="flex gap-4">
                   <span className={`grid size-8 shrink-0 place-items-center rounded-lg text-xs font-bold ${index === 0 ? "bg-violet-500/20 text-violet-200" : "bg-white/5 text-slate-500"}`}>{number}</span>
