@@ -33,8 +33,10 @@ npm run build
 
 1. Supabase email/password authentication
 2. Google Places (New) text search for local businesses
-3. Save business details into the Supabase leads table
+3. Save Google Place IDs into the Supabase leads table
 4. Duplicate detection for previously saved Google Place IDs
+
+Google Places business details are fetched live for search results and are not persisted. Only exempt Place IDs are retained, in line with Google Maps Platform storage rules.
 
 ## Planned platform capabilities
 
@@ -70,4 +72,4 @@ Enable **Places API (New)** in the Google Cloud project, configure billing, and 
 
 The key is only read by the authenticated server action. Search uses Google's Text Search (New) endpoint with an explicit field mask and requests up to 20 results per search.
 
-Google Places content is subject to Google Maps Platform terms, attribution, and storage/display policies. Review those requirements before production use.
+Google Places content is subject to Google Maps Platform terms, attribution, and storage/display policies. This app retains only Place IDs from Places results; other Google Maps content is displayed transiently and not stored. Review the official [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies) before production use.
