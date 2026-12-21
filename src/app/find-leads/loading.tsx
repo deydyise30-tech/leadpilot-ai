@@ -1,5 +1,5 @@
 import PageLoading from "@/components/page-loading";
 
 export default function Loading() {
-  return <PageLoading label="Loading lead discovery" />;
+  return <PageLoading active="find-leads" label="Loading lead discovery" />;
 }
