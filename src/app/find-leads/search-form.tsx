@@ -109,8 +109,9 @@ export default function SearchForm() {
             </article>
           ))}
           </div>
-          <div className="mt-3 flex justify-end border-t border-white/10 pt-3 text-[11px] text-slate-400">
-            <span translate="no">Google Maps</span>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-sm text-slate-400">
+            <span className="text-xs text-slate-500">Google Maps ranks local results using relevance, distance, and prominence.</span>
+            <span translate="no" className="whitespace-nowrap font-normal">Google Maps</span>
           </div>
         </div>
       )}
