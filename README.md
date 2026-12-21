@@ -1,13 +1,13 @@
 # LeadPilot AI
 
-A lead-generation and website-auditing workspace for discovering local businesses and managing prospects.
+A lead-generation and website-auditing workspace for discovering local businesses and managing prospects.\n\n**Current release: v0.2.0** — unified dashboard design system and release-version display. The application version is read from `package.json`; bump that version for each release and the sidebar/dashboard labels update automatically.
 
 ## Current foundation
 
 - Next.js App Router
 - React and TypeScript
 - Tailwind CSS
-- Responsive dark workspace dashboard
+- Responsive dark workspace dashboard with shared design tokens, typography, surfaces, controls, and Lucide iconography
 - ESLint and TypeScript validation scripts
 
 ## Getting started
