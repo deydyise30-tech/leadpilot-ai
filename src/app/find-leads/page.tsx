@@ -26,6 +26,7 @@ export default async function FindLeadsPage() {
           <div className="flex items-center gap-4 text-xs">
             <Link href="/" className="text-slate-400 transition hover:text-white">Overview</Link>
             <span className="font-semibold text-violet-200">Find leads</span>
+            <Link href="/prospects" className="text-slate-400 transition hover:text-white">Prospects</Link>
             <span className="hidden max-w-48 truncate text-slate-500 sm:inline">{user.email}</span>
           </div>
         </div>
