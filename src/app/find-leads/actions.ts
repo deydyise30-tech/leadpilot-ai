@@ -123,12 +123,14 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
     return { ok: false, message: "Your session has expired. Sign in again to save leads." };
   }
 
-  let { data: workspace, error: workspaceError } = await supabase
+  const { data: initialWorkspace, error: workspaceError } = await supabase
     .from("workspaces")
     .select("id")
     .order("created_at", { ascending: true })
     .limit(1)
     .maybeSingle();
+
+  let workspace = initialWorkspace;
 
   if (workspaceError) {
     console.error("Workspace lookup failed:", workspaceError.message);
