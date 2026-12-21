@@ -62,13 +62,13 @@ export default async function Home() {
 
         <div className="mt-5 hidden items-center gap-3 border-t border-white/10 pt-5 lg:flex">
           <div className="grid size-9 place-items-center rounded-full bg-slate-700 text-xs font-bold text-slate-200">LP</div>
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-semibold text-slate-200">My workspace</div>
             <div className="max-w-[150px] truncate text-[10px] text-slate-500">{user.email}</div>
+          </div>
           <form action={signOut} className="ml-auto">
             <button type="submit" className="text-[10px] font-semibold text-slate-400 hover:text-white">Sign out</button>
           </form>
-          </div>
         </div>
       </aside>
 
