@@ -61,7 +61,7 @@ export default function SearchForm() {
               minLength={2}
               maxLength={120}
               placeholder="e.g. Makati, Metro Manila"
-              className="w-full rounded-xl border border-white/10 bg-[#0b1220] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/10"
+              className="lp-input"
             />
           </label>
           <button
