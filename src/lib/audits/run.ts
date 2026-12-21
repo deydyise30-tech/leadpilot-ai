@@ -8,6 +8,7 @@ type LighthouseAudit = {
   description?: string;
   displayValue?: string;
   score?: number | null;
+  scoreDisplayMode?: string;
   details?: { type?: string };
 };
 
@@ -15,7 +16,7 @@ type PageSpeedResponse = {
   error?: { message?: string };
   lighthouseResult?: {
     finalUrl?: string;
-    categories?: Record<string, { score?: number | null }>;
+    categories?: Record<string, { score?: number | null; auditRefs?: Array<{ id: string }> }>;
     audits?: Record<string, LighthouseAudit>;
   };
 };
@@ -26,6 +27,8 @@ type AuditSummary = {
   finalUrl: string;
   metrics: Record<string, string>;
   issues: Array<{ id: string; title: string; description: string; displayValue: string | null; score: number | null }>;
+  seoImprovements: Array<{ id: string; title: string; description: string; displayValue: string | null; score: number | null }>;
+  errors: Array<{ id: string; title: string; description: string; displayValue: string | null }>;
   opportunities: Array<{ id: string; title: string; description: string; displayValue: string | null }>;
 };
 
@@ -166,6 +169,29 @@ export async function runWebsiteAuditForLead(leadId: string): Promise<{ ok: bool
       score: audit.score ?? null,
     }));
 
+  const seoAuditIds = new Set((categories.seo?.auditRefs ?? []).map((ref) => ref.id));
+  const seoImprovements = [...seoAuditIds]
+    .map((id) => ({ id, audit: audits[id] }))
+    .filter(({ audit }) => audit && typeof audit.score === "number" && audit.score < 0.9 && audit.title)
+    .slice(0, 10)
+    .map(({ id, audit }) => ({
+      id,
+      title: audit.title ?? id,
+      description: (audit.description ?? "").slice(0, 700),
+      displayValue: audit.displayValue ?? null,
+      score: audit.score ?? null,
+    }));
+
+  const errors = Object.entries(audits)
+    .filter(([, audit]) => audit.score === 0 && (audit.scoreDisplayMode === "binary" || audit.scoreDisplayMode === "numeric") && audit.title)
+    .slice(0, 10)
+    .map(([id, audit]) => ({
+      id,
+      title: audit.title ?? id,
+      description: (audit.description ?? "").slice(0, 700),
+      displayValue: audit.displayValue ?? null,
+    }));
+
   const opportunities = Object.entries(audits)
     .filter(([, audit]) => audit.details?.type === "opportunity" && typeof audit.score === "number" && audit.score < 1 && audit.title)
     .slice(0, 8)
@@ -182,6 +208,8 @@ export async function runWebsiteAuditForLead(leadId: string): Promise<{ ok: bool
     finalUrl: lighthouse.finalUrl ?? website,
     metrics,
     issues,
+    seoImprovements,
+    errors,
     opportunities,
   };
 
