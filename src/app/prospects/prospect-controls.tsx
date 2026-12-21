@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Archive, Check, ChevronDown, LoaderCircle, Trash2 } from "lucide-react";
+import { ChevronDown, LoaderCircle, Trash2 } from "lucide-react";
 import { removeProspect, updateProspectStatus } from "./actions";
 
 const statuses = [
