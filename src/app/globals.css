@@ -90,7 +90,7 @@
   --color-violet-500: var(--lp-primary);
   --color-violet-600: var(--lp-primary-strong);
   --color-sky-200: #bae6fd;
-  --color-sky-300: var(--lp-info);
+  --color-sky-300: var(--lp-info);\n  --color-sky-400: var(--lp-info);\n  --color-cyan-300: #67e8f9;
   --color-emerald-300: var(--lp-success);
   --color-amber-300: var(--lp-warning);
   --color-rose-300: var(--lp-danger);
@@ -215,3 +215,4 @@ p { line-height: var(--lp-leading-relaxed); }
 [class~="text-[15px]"] { font-size: clamp(.9rem, .86rem + .2vw, .98rem); }
 
 .lp-label > .lp-input { display: block; margin-top: .5rem; }
+\n[class~="text-[12px]"] { font-size: clamp(.74rem, .7rem + .14vw, .82rem); }\n[class~="text-[14px]"] { font-size: clamp(.84rem, .8rem + .18vw, .94rem); }\n
