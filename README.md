@@ -1,6 +1,6 @@
 # LeadPilot AI
 
-A clean, multi-user lead-generation and website-auditing platform.
+A lead-generation and website-auditing workspace for discovering local businesses and managing prospects.
 
 ## Current foundation
 
@@ -29,16 +29,21 @@ npm run typecheck
 npm run build
 ```
 
+## Current features
+
+1. Supabase email/password authentication
+2. Google Places (New) text search for local businesses
+3. Save business details into the Supabase leads table
+4. Duplicate detection for previously saved Google Place IDs
+
 ## Planned platform capabilities
 
-1. Supabase authentication, organizations, and role-based access
-2. Business discovery with Google Places
-3. Website performance audits with PageSpeed Insights
-4. Prospect qualification and lead management
+1. Prospect management and qualification
+2. Website performance audits with PageSpeed Insights
 
 ## Environment variables
 
-Add local secrets to `.env.local` when integrations are introduced. Never commit API keys, service-role keys, or other secrets. A documented `.env.example` will be added alongside the first integration.
+Copy `.env.example` to `.env.local` for local development and fill in the values. Never commit real API keys, Supabase secret keys, or service-role keys.
 
 ## Deployment
 
@@ -55,3 +60,14 @@ Configure these in Vercel for Production, Preview, and Development:
 The app deliberately does not use a `NEXT_PUBLIC_` key variable. Supabase access is initialized on the server and authentication sessions are persisted with secure cookies. Never add a Supabase secret/service-role key to this application.
 
 New signups use email confirmation. Configure the Supabase Auth email confirmation template to send users to `/auth/confirm` with `token_hash` and `type` query parameters, and add the deployed application URL to Supabase Auth's allowed redirect URLs.
+
+
+## Google Places setup
+
+Enable **Places API (New)** in the Google Cloud project, configure billing, and create an API key restricted to Places API (New). Add the key to Vercel as a server-side Config environment variable:
+
+- `GOOGLE_MAPS_API_KEY` — private Google Maps Platform API key. Do not prefix it with `NEXT_PUBLIC_`.
+
+The key is only read by the authenticated server action. Search uses Google's Text Search (New) endpoint with an explicit field mask and requests up to 20 results per search.
+
+Google Places content is subject to Google Maps Platform terms, attribution, and storage/display policies. Review those requirements before production use.
