@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { runWebsiteAudit } from "./actions";
 
 export default function AuditButton({ leadId }: { leadId: string }) {
   const [pending, startTransition] = useTransition();
@@ -13,7 +12,8 @@ export default function AuditButton({ leadId }: { leadId: string }) {
     setMessage("");
     setAuditId("");
     startTransition(async () => {
-      const result = await runWebsiteAudit(leadId);
+      const response = await fetch("/api/audits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leadId }) });
+      const result = await response.json() as { ok: boolean; message: string; auditId?: string };
       setMessage(result.message);
       if (result.ok && result.auditId) setAuditId(result.auditId);
     });
