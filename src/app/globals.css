@@ -187,3 +187,29 @@ p { line-height: var(--lp-leading-relaxed); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+/* Remaining semantic palette aliases used by Tailwind utilities */
+@theme {
+  --color-emerald-400: var(--lp-success);
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-100: #d1fae5;
+  --color-amber-400: var(--lp-warning);
+  --color-amber-200: #fde68a;
+  --color-amber-100: #fef3c7;
+  --color-rose-400: var(--lp-danger);
+  --color-rose-300: var(--lp-danger);
+  --color-rose-200: #fecdd3;
+  --color-rose-100: #ffe4e6;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+}
+
+/* Fluid overrides for legacy one-off type-size utilities during migration. */
+.text-\\[8px\\] { font-size: clamp(.55rem, .52rem + .08vw, .62rem); }
+.text-\\[9px\\] { font-size: clamp(.58rem, .55rem + .1vw, .66rem); }
+.text-\\[10px\\] { font-size: var(--lp-text-2xs); }
+.text-\\[11px\\] { font-size: var(--lp-text-xs); }
+.text-\\[13px\\] { font-size: clamp(.78rem, .74rem + .18vw, .86rem); }
+.text-\\[15px\\] { font-size: clamp(.9rem, .86rem + .2vw, .98rem); }
