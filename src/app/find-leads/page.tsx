@@ -18,7 +18,7 @@ export default async function FindLeadsPage() {
   if (error || !user) redirect("/login");
 
   return (
-    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="lp-shell lp-app-grid">
       <AppSidebar active="find-leads" email={user.email} />
 
       <main className="lp-main">
