@@ -9,7 +9,7 @@ export default function PageLoading({
   active: "overview" | "find-leads" | "audits" | "prospects";
 }) {
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
       <AppSidebar active={active} />
       <main
         role="status"
