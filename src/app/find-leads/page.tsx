@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
@@ -27,7 +28,7 @@ export default async function FindLeadsPage() {
             <h1 className="lp-title">Find your next leads.</h1>
             <p className="lp-subtitle">Search local businesses by category and location. Review their contact details, website, and Google rating, then save prospects to your workspace.</p>
           </div>
-          <Link href="/" className="lp-button lp-button-secondary">← Back to overview</Link>
+          <Link href="/" className="lp-button lp-button-secondary"><ArrowLeft size={14} /> Back to overview</Link>
         </div>
 
         <div className="mt-8">
