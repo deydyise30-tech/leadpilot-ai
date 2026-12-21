@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
 import AuditButton from "@/app/audits/audit-button";
+import { Globe2, MapPinned, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Prospects",
@@ -131,9 +132,9 @@ export default async function ProspectsPage() {
                     <h2 className="font-semibold text-white">{name}</h2>
                     {details?.formattedAddress && <p className="mt-1 text-xs leading-5 text-slate-400">{details.formattedAddress}</p>}
                     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400">
-                      {details?.nationalPhoneNumber && <span>☎ {details.nationalPhoneNumber}</span>}
-                      {details?.websiteUri && <a href={details.websiteUri} target="_blank" rel="noreferrer" className="text-violet-300 hover:text-violet-200">Visit website ↗</a>}
-                      {mapsUrl && <a href={mapsUrl} target="_blank" rel="noreferrer" className="text-violet-300 hover:text-violet-200">Google Maps ↗</a>}
+                      {details?.nationalPhoneNumber && <span className="inline-flex items-center gap-1.5"><Phone size={13} />{details.nationalPhoneNumber}</span>}
+                      {details?.websiteUri && <a href={details.websiteUri} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-violet-300 hover:text-violet-200"><Globe2 size={13} />Visit website</a>}
+                      {mapsUrl && <a href={mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-violet-300 hover:text-violet-200"><MapPinned size={13} />Google Maps</a>}
                     </div>
                     {isGooglePlace && !details && (
                       <p className="mt-2 text-[11px] text-amber-300/80">Live Google Maps details could not be loaded. Your saved Place ID is still available.</p>
