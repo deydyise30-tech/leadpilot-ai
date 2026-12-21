@@ -18,6 +18,16 @@ function textValue(value: FormDataEntryValue | null, maxLength: number) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
+function safeHttpUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function searchPlaces(
   _previousState: SearchState,
   formData: FormData,
@@ -149,11 +159,22 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
     workspace = createdWorkspace;
   }
 
+  const rating = typeof place.rating === "number" && Number.isFinite(place.rating)
+    ? Math.min(5, Math.max(0, place.rating))
+    : null;
+  const ratingCount = typeof place.ratingCount === "number" && Number.isInteger(place.ratingCount)
+    ? Math.min(10_000_000, Math.max(0, place.ratingCount))
+    : null;
+  const website = safeHttpUrl(place.website);
+  const mapsUrl = safeHttpUrl(place.mapsUrl);
+  const address = typeof place.address === "string" ? place.address.trim().slice(0, 500) : null;
+  const phone = typeof place.phone === "string" ? place.phone.trim().slice(0, 60) : null;
+
   const metadata = {
     google_place_id: place.id,
-    google_maps_url: typeof place.mapsUrl === "string" ? place.mapsUrl : null,
-    google_rating: typeof place.rating === "number" ? place.rating : null,
-    google_rating_count: typeof place.ratingCount === "number" ? place.ratingCount : null,
+    google_maps_url: mapsUrl,
+    google_rating: rating,
+    google_rating_count: ratingCount,
   };
 
   const { data: existingLead, error: duplicateCheckError } = await supabase
@@ -176,9 +197,9 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
   const { error: insertError } = await supabase.from("leads").insert({
     workspace_id: workspace.id,
     business_name: place.name.trim(),
-    website: typeof place.website === "string" ? place.website : null,
-    phone: typeof place.phone === "string" ? place.phone : null,
-    address: typeof place.address === "string" ? place.address : null,
+    website,
+    phone,
+    address,
     source: "google_places",
     status: "new",
     metadata,
