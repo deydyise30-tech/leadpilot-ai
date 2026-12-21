@@ -140,7 +140,7 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
   if (!workspace) {
     const { data: createdWorkspace, error: createWorkspaceError } = await supabase
       .from("workspaces")
-      .insert({ name: "My Workspace", owner_id: user.id })
+      .insert({ name: "My Workspace" })
       .select("id")
       .single();
 
