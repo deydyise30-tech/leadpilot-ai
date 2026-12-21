@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
 import AuditButton from "@/app/audits/audit-button";
-import { Globe2, MapPinned, Phone } from "lucide-react";
+import { Globe2, MapPinned, Phone, Plus } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Prospects",
@@ -94,7 +94,7 @@ export default async function ProspectsPage() {
               Your saved businesses, with current details retrieved from Google Maps when you open this page.
             </p>
           </div>
-          <Link href="/find-leads" className="lp-button lp-button-primary">＋ Find more leads</Link>
+          <Link href="/find-leads" className="lp-button lp-button-primary"><Plus size={15} /> Find more leads</Link>
         </div>
 
         <div className="mt-7 flex items-center justify-between rounded-xl border border-white/10 bg-[#111c2e]/80 px-5 py-4">
