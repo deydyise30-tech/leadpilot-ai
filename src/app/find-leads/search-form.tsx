@@ -91,7 +91,8 @@ export default function SearchForm() {
       )}
 
       {state.places.length > 0 && (
-        <div className="mt-4 grid gap-3">
+        <div className="mt-4 rounded-2xl border border-white/10 bg-[#111827]/50 p-3 sm:p-4">
+          <div className="grid gap-3">
           {state.places.map((place) => (
             <article key={place.id} className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#111827]/75 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
@@ -107,6 +108,10 @@ export default function SearchForm() {
               <SaveButton place={place} />
             </article>
           ))}
+          </div>
+          <div className="mt-3 flex justify-end border-t border-white/10 pt-3 text-[11px] text-slate-400">
+            <span translate="no">Google Maps</span>
+          </div>
         </div>
       )}
 
