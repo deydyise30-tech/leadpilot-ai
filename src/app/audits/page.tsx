@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
+import { ArrowUpRight, CheckCircle2, CircleAlert, Gauge } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Website Audits",
@@ -32,7 +33,7 @@ function Score({ label, value }: { label: string; value: number | null }) {
   const tone = value === null ? "text-slate-500" : value >= 90 ? "text-emerald-300" : value >= 50 ? "text-amber-300" : "text-rose-300";
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
-      <div className="text-[10px] text-slate-500">{label}</div>
+      <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</div>
       <div className={`mt-1 text-2xl font-semibold ${tone}`}>{value ?? "—"}</div>
     </div>
   );
@@ -90,7 +91,7 @@ export default async function AuditsPage() {
                     {new Date(audit.created_at).toLocaleString()} · Mobile Lighthouse · {audit.status}
                   </p>
                 </div>
-                <a href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(audit.url)}`} target="_blank" rel="noreferrer" className="text-xs text-violet-300 hover:text-violet-200">Open PageSpeed ↗</a>
+                <a href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(audit.url)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-violet-300 hover:text-violet-200">Open PageSpeed <ArrowUpRight size={13} /></a>
               </div>
 
               {audit.status === "completed" ? (
