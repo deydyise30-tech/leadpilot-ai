@@ -110,11 +110,11 @@ export default async function Home() {
             <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-white">Website audit reports</span><span className="mt-1 block text-[11px] text-slate-500">Review performance, SEO, accessibility, and best practices.</span></span>
             <ArrowUpRight size={17} className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300" />
           </Link>
-          <a href="/prospects" className="lp-card group flex items-center gap-4 p-5 transition hover:border-violet-300/25">
+          <Link href="/prospects" className="lp-card group flex items-center gap-4 p-5 transition hover:border-violet-300/25">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><UsersRound size={20} /></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-white">Your saved prospects</span><span className="mt-1 block text-[11px] text-slate-500">Revisit business details and launch a website audit.</span></span>
             <ArrowUpRight size={17} className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300" />
-          </a>
+          </Link>
         </section>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-5">
