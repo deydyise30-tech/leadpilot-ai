@@ -36,13 +36,15 @@ npm run build
 3. Save Google Place IDs into the Supabase leads table
 4. Duplicate detection for previously saved Google Place IDs
 5. Saved Prospects page with live business details retrieved by Place ID
+6. Authenticated mobile website audits using Google PageSpeed Insights and Lighthouse
+7. Saved audit history with performance, SEO, accessibility, and best-practices scores
+8. Key mobile metrics, failed audits, and performance opportunities in audit reports
 
 Google Places business details are fetched live for search results and the Prospects page; they are not persisted. Only exempt Place IDs are retained, in line with Google Maps Platform storage rules. The Prospects page limits each view to the 20 most recent saved records to keep live Places lookups bounded.
 
 ## Planned platform capabilities
 
 1. Prospect qualification and pipeline management
-2. Website performance audits with PageSpeed Insights
 
 ## Environment variables
 
@@ -74,3 +76,4 @@ Enable **Places API (New)** in the Google Cloud project, configure billing, and 
 The key is only used by authenticated server-side code for Text Search (New) and Place Details (New), with explicit field masks. Search requests up to 20 results per search.
 
 Google Places content is subject to Google Maps Platform terms, attribution, and storage/display policies. This app retains only Place IDs from Places results; other Google Maps content is displayed transiently and not stored. Review the official [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies) before production use.
+\n\n## Website audits\n\nWebsite audits use the Google PageSpeed Insights v5 API with the mobile Lighthouse strategy and request the Performance, SEO, Accessibility, and Best Practices categories. Audit summaries and scores are saved to the existing `website_audits` table under the authenticated workspace. Full Lighthouse payloads are not stored; the app retains a compact summary of scores, key metrics, and improvement findings.\n\nThe PageSpeed Insights API can be called without an API key for limited usage. For regular automated use, create a separate API key, enable PageSpeed Insights API in Google Cloud, and add it to Vercel as the private server-side `PAGESPEED_API_KEY` variable. Keep this separate from the Places-restricted `GOOGLE_MAPS_API_KEY`.\n
