@@ -9,14 +9,9 @@ export default function PageLoading({
   active: "overview" | "find-leads" | "audits" | "prospects";
 }) {
   return (
-    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="lp-shell lp-app-grid">
       <AppSidebar active={active} />
-      <main
-        role="status"
-        aria-live="polite"
-        aria-label={label}
-        className="min-h-[60vh] w-full px-5 py-8 sm:px-8 lg:px-12 lg:py-12"
-      >
+      <main role="status" aria-live="polite" aria-label={label} className="min-h-[60vh] w-full px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
         <div className="mx-auto w-full max-w-6xl animate-pulse">
           <div className="h-3 w-28 rounded bg-violet-300/20" />
           <div className="mt-4 h-9 w-2/3 max-w-md rounded-lg bg-white/10" />
