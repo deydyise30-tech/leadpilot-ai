@@ -17,17 +17,17 @@ export default async function FindLeadsPage() {
   if (error || !user) redirect("/login");
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
       <AppSidebar active="find-leads" email={user.email} />
 
-      <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Lead discovery</div>
+      <main className="lp-main">
+        <div className="lp-eyebrow">Lead discovery</div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Find your next leads.</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Search local businesses by category and location. Review their contact details, website, and Google rating, then save prospects to your workspace.</p>
+            <h1 className="lp-title">Find your next leads.</h1>
+            <p className="lp-subtitle">Search local businesses by category and location. Review their contact details, website, and Google rating, then save prospects to your workspace.</p>
           </div>
-          <Link href="/" className="rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5">← Back to overview</Link>
+          <Link href="/" className="lp-button lp-button-secondary">← Back to overview</Link>
         </div>
 
         <div className="mt-8">
