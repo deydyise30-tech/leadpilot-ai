@@ -4,10 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 
 const navigation = [
-  { label: "Overview", icon: "◫", active: true },
-  { label: "Find leads", icon: "⌕", active: false },
-  { label: "Website audits", icon: "◎", active: false },
-  { label: "Prospects", icon: "♧", active: false },
+  { label: "Overview", icon: "◫", href: "/", active: true },
+  { label: "Find leads", icon: "⌕", href: "/find-leads", active: false },
+  { label: "Website audits", icon: "◎", href: null, active: false },
+  { label: "Prospects", icon: "♧", href: null, active: false },
 ];
 
 const stats = [
@@ -37,18 +37,22 @@ export default async function Home() {
 
         <div className="mt-10 hidden text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 lg:block">Workspace</div>
         <nav aria-label="Main navigation" className="mt-3 flex gap-2 overflow-x-auto lg:flex-col">
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href="#"
-              aria-current={item.active ? "page" : undefined}
-              className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${item.active ? "bg-violet-500/15 font-semibold text-violet-200 ring-1 ring-inset ring-violet-400/20" : "text-slate-400 hover:bg-white/5 hover:text-white"}`}
-            >
-              <span className="w-5 text-center text-lg">{item.icon}</span>
-              {item.label}
-              {item.label === "Find leads" && <span className="ml-auto rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[9px] font-bold text-violet-200">NEW</span>}
-            </a>
-          ))}
+          {navigation.map((item) => {
+            const className = `flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${item.active ? "bg-violet-500/15 font-semibold text-violet-200 ring-1 ring-inset ring-violet-400/20" : item.href ? "text-slate-400 hover:bg-white/5 hover:text-white" : "cursor-not-allowed text-slate-600"}`;
+            const content = (
+              <>
+                <span className="w-5 text-center text-lg">{item.icon}</span>
+                {item.label}
+                {item.label === "Find leads" && <span className="ml-auto rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[9px] font-bold text-violet-200">NEW</span>}
+                {!item.href && <span className="ml-auto text-[9px] uppercase tracking-wide">Soon</span>}
+              </>
+            );
+            return item.href ? (
+              <Link key={item.label} href={item.href} aria-current={item.active ? "page" : undefined} className={className}>{content}</Link>
+            ) : (
+              <span key={item.label} aria-disabled="true" className={className}>{content}</span>
+            );
+          })}
         </nav>
 
         <div className="mt-auto hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 lg:block">
@@ -106,10 +110,10 @@ export default async function Home() {
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">This is the starting point for your new lead-generation platform. We’ll build each capability on a secure, scalable foundation.</p>
             <div className="mt-7 space-y-4">
               {[
-                ["01", "Application foundation", "In progress — core interface and project structure"],
-                ["02", "Secure accounts and workspaces", "Next — Supabase authentication and data model"],
-                ["03", "Business discovery", "Google Places integration"],
-                ["04", "Website intelligence", "Performance insights and audit reports"],
+                ["01", "Application and account foundation", "Complete — production deployment and Supabase sign-in"],
+                ["02", "Business discovery", "In progress — Google Places search and saved leads"],
+                ["03", "Prospect management", "Next — review and organize your saved leads"],
+                ["04", "Website intelligence", "Planned — performance insights and audit reports"],
               ].map(([number, title, description], index) => (
                 <div key={number} className="flex gap-4">
                   <span className={`grid size-8 shrink-0 place-items-center rounded-lg text-xs font-bold ${index === 0 ? "bg-violet-500/20 text-violet-200" : "bg-white/5 text-slate-500"}`}>{number}</span>
@@ -127,7 +131,7 @@ export default async function Home() {
             <h2 className="mt-5 text-lg font-semibold text-white">Built for better prospecting.</h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">One workspace to find businesses, understand their online presence, and prioritize the right opportunities.</p>
             <div className="mt-7 space-y-3">
-              {["Business discovery", "Website performance audits", "Lead qualification", "Multi-user workspaces"].map((feature) => (
+              {["Business discovery", "Saved prospect lists", "Website performance audits", "Lead qualification"].map((feature) => (
                 <div key={feature} className="flex items-center gap-3 text-sm text-slate-300">
                   <span className="grid size-5 place-items-center rounded-full bg-emerald-400/10 text-[10px] text-emerald-300">✓</span>
                   {feature}
@@ -139,7 +143,7 @@ export default async function Home() {
 
         <footer className="mt-10 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-5 text-[11px] text-slate-600">
           <span>LeadPilot AI · New platform foundation</span>
-          <span>Built to grow with your team</span>
+          <span>Your prospecting workspace</span>
         </footer>
       </section>
     </main>
