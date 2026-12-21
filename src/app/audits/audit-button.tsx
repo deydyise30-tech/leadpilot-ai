@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
+import { Gauge, LoaderCircle } from "lucide-react";
 
 export default function AuditButton({ leadId }: { leadId: string }) {
   const [pending, startTransition] = useTransition();
@@ -29,9 +30,9 @@ export default function AuditButton({ leadId }: { leadId: string }) {
         type="button"
         onClick={handleAudit}
         disabled={pending}
-        className="rounded-lg border border-cyan-300/25 bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20 disabled:cursor-wait disabled:opacity-60"
+        className="lp-button lp-button-secondary border-sky-300/20 bg-sky-400/[0.07] text-sky-200 hover:bg-sky-400/[0.13]"
       >
-        {pending ? "Auditing website…" : "◎ Audit website"}
+        {pending ? <><LoaderCircle size={14} className="animate-spin" /> Auditing…</> : <><Gauge size={14} /> Audit website</>}
       </button>
       {message && (
         <span role="status" className="max-w-56 text-right text-[10px] text-slate-400">
