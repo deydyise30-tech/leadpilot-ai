@@ -81,7 +81,7 @@ export default async function AuditsPage() {
 
         {error && (
           <div role="alert" className="mt-6 rounded-xl border border-rose-400/20 bg-rose-400/5 px-4 py-3 text-sm text-rose-200">
-            We couldn't load your audit history. Please refresh the page.
+            We couldn&apos;t load your audit history. Please refresh the page.
           </div>
         )}
 
