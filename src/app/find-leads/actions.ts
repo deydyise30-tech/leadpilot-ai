@@ -138,17 +138,14 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
   }
 
   if (!workspace) {
-    const { data: createdWorkspace, error: createWorkspaceError } = await supabase
-      .from("workspaces")
-      .insert({ name: "My Workspace" })
-      .select("id")
-      .single();
+    const { data: createdWorkspaceId, error: createWorkspaceError } = await supabase
+      .rpc("create_my_workspace");
 
-    if (createWorkspaceError || !createdWorkspace) {
+    if (createWorkspaceError || !createdWorkspaceId) {
       console.error("Workspace creation failed:", createWorkspaceError?.message);
       return { ok: false, message: "We couldn't prepare your workspace. Please try again." };
     }
-    workspace = createdWorkspace;
+    workspace = { id: createdWorkspaceId };
   }
 
   // Google Maps Place IDs are exempt from Google's caching restrictions.
