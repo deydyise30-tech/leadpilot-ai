@@ -57,7 +57,7 @@ export default async function ProspectsPage() {
     .from("leads")
     .select("id,business_name,source,status,created_at,metadata")
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(20);
 
   if (error) {
     console.error("Prospects query failed:", error.message);
@@ -114,7 +114,7 @@ export default async function ProspectsPage() {
             <div className="text-xs text-slate-400">Saved prospects</div>
             <div className="mt-1 text-2xl font-semibold text-white">{savedLeads.length}</div>
           </div>
-          <div className="text-right text-[11px] text-slate-500">Showing up to 50 most recent</div>
+          <div className="text-right text-[11px] text-slate-500">Showing up to 20 most recent</div>
         </div>
 
         {error && (
