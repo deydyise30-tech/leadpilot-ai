@@ -82,7 +82,7 @@ export default async function ProspectsPage() {
   }));
 
   return (
-    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="lp-shell lp-app-grid">
       <AppSidebar active="prospects" email={user.email} />
 
       <main className="lp-main">
