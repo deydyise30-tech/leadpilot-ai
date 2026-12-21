@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/app/auth/actions";
 
 const navigation = [
   { label: "Overview", icon: "◫", active: true },
@@ -13,7 +16,14 @@ const stats = [
   { label: "Qualified prospects", value: "—", note: "Ready-to-contact leads", icon: "✳" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/login");
+  }
+
   return (
     <main className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="flex flex-col border-b border-white/10 bg-[#0c1220]/80 px-5 py-5 lg:min-h-screen lg:border-b-0 lg:border-r">
@@ -54,7 +64,10 @@ export default function Home() {
           <div className="grid size-9 place-items-center rounded-full bg-slate-700 text-xs font-bold text-slate-200">LP</div>
           <div>
             <div className="text-xs font-semibold text-slate-200">My workspace</div>
-            <div className="text-[10px] text-slate-500">Account setup coming next</div>
+            <div className="max-w-[150px] truncate text-[10px] text-slate-500">{user.email}</div>
+          <form action={signOut} className="ml-auto">
+            <button type="submit" className="text-[10px] font-semibold text-slate-400 hover:text-white">Sign out</button>
+          </form>
           </div>
         </div>
       </aside>
