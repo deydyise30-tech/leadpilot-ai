@@ -35,12 +35,13 @@ npm run build
 2. Google Places (New) text search for local businesses
 3. Save Google Place IDs into the Supabase leads table
 4. Duplicate detection for previously saved Google Place IDs
+5. Saved Prospects page with live business details retrieved by Place ID
 
-Google Places business details are fetched live for search results and are not persisted. Only exempt Place IDs are retained, in line with Google Maps Platform storage rules.
+Google Places business details are fetched live for search results and the Prospects page; they are not persisted. Only exempt Place IDs are retained, in line with Google Maps Platform storage rules. The Prospects page limits each view to the 20 most recent saved records to keep live Places lookups bounded.
 
 ## Planned platform capabilities
 
-1. Prospect management and qualification
+1. Prospect qualification and pipeline management
 2. Website performance audits with PageSpeed Insights
 
 ## Environment variables
@@ -70,6 +71,6 @@ Enable **Places API (New)** in the Google Cloud project, configure billing, and 
 
 - `GOOGLE_MAPS_API_KEY` — private Google Maps Platform API key. Do not prefix it with `NEXT_PUBLIC_`.
 
-The key is only read by the authenticated server action. Search uses Google's Text Search (New) endpoint with an explicit field mask and requests up to 20 results per search.
+The key is only used by authenticated server-side code for Text Search (New) and Place Details (New), with explicit field masks. Search requests up to 20 results per search.
 
 Google Places content is subject to Google Maps Platform terms, attribution, and storage/display policies. This app retains only Place IDs from Places results; other Google Maps content is displayed transiently and not stored. Review the official [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies) before production use.
