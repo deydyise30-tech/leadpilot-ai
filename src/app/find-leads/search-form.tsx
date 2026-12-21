@@ -39,7 +39,7 @@ export default function SearchForm() {
 
   return (
     <div>
-      <form action={formAction} className="rounded-2xl border border-white/10 bg-[#111827]/80 p-5 sm:p-6">
+      <form action={formAction} className="lp-card p-5 sm:p-6">
         <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
           <label className="block">
             <span className="mb-2 block text-xs font-semibold text-slate-300">Business type</span>
@@ -91,10 +91,10 @@ export default function SearchForm() {
       )}
 
       {state.places.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-[#111827]/50 p-3 sm:p-4">
+        <div className="mt-4 rounded-2xl border border-white/10 bg-[#111c2e]/55 p-3 sm:p-4">
           <div className="grid gap-3">
           {state.places.map((place) => (
-            <article key={place.id} className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#111827]/75 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <article key={place.id} className="flex flex-col gap-4 lp-card p-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <h3 className="font-semibold text-white">{place.name}</h3>
                 {place.address && <p className="mt-1 text-xs leading-5 text-slate-400">{place.address}</p>}
@@ -117,7 +117,7 @@ export default function SearchForm() {
       )}
 
       {state.query && !state.error && state.places.length === 0 && (
-        <div className="mt-5 rounded-2xl border border-white/10 bg-[#111827]/60 p-8 text-center">
+        <div className="mt-5 rounded-2xl border border-white/10 bg-[#111c2e]/65 p-8 text-center">
           <p className="text-sm font-medium text-white">No businesses found</p>
           <p className="mt-2 text-xs text-slate-500">Try a broader business type or a nearby location.</p>
         </div>
