@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Gauge,
@@ -96,19 +97,19 @@ export default async function Home() {
               <h2 className="mt-2 text-xl font-bold leading-snug tracking-tight text-white">Turn local search into your next opportunity.</h2>
               <p className="mt-2 text-xs leading-6 text-indigo-100/65">Everything starts with finding the right business. Save prospects, then audit their websites to uncover where they can improve.</p>
               <div className="mt-6 grid gap-2">
-                <a href="/find-leads" className="lp-button lp-button-primary w-full justify-between">Find new businesses <ArrowUpRight size={15} /></a>
-                <a href="/prospects" className="lp-button lp-button-secondary w-full justify-between border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]">Open prospect pipeline <ArrowUpRight size={15} /></a>
+                <Link href="/find-leads" className="lp-button lp-button-primary w-full justify-between">Find new businesses <ArrowUpRight size={15} /></Link>
+                <Link href="/prospects" className="lp-button lp-button-secondary w-full justify-between border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]">Open prospect pipeline <ArrowUpRight size={15} /></Link>
               </div>
             </div>
           </div>
         </section>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">
-          <a href="/audits" className="lp-card group flex items-center gap-4 p-5 transition hover:border-violet-300/25">
+          <Link href="/audits" className="lp-card group flex items-center gap-4 p-5 transition hover:border-violet-300/25">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sky-400/10 text-sky-300"><Gauge size={20} /></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-white">Website audit reports</span><span className="mt-1 block text-[11px] text-slate-500">Review performance, SEO, accessibility, and best practices.</span></span>
             <ArrowUpRight size={17} className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300" />
-          </a>
+          </Link>
           <a href="/prospects" className="lp-card group flex items-center gap-4 p-5 transition hover:border-violet-300/25">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><UsersRound size={20} /></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-white">Your saved prospects</span><span className="mt-1 block text-[11px] text-slate-500">Revisit business details and launch a website audit.</span></span>
