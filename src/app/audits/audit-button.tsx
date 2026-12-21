@@ -12,10 +12,14 @@ export default function AuditButton({ leadId }: { leadId: string }) {
     setMessage("");
     setAuditId("");
     startTransition(async () => {
-      const response = await fetch("/api/audits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leadId }) });
-      const result = await response.json() as { ok: boolean; message: string; auditId?: string };
-      setMessage(result.message);
-      if (result.ok && result.auditId) setAuditId(result.auditId);
+      try {
+        const response = await fetch("/api/audits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leadId }) });
+        const result = await response.json() as { ok: boolean; message: string; auditId?: string };
+        setMessage(result.message);
+        if (result.ok && result.auditId) setAuditId(result.auditId);
+      } catch {
+        setMessage("The audit request failed. Please try again.");
+      }
     });
   }
 
