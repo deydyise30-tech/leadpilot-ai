@@ -159,22 +159,10 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
     workspace = createdWorkspace;
   }
 
-  const rating = typeof place.rating === "number" && Number.isFinite(place.rating)
-    ? Math.min(5, Math.max(0, place.rating))
-    : null;
-  const ratingCount = typeof place.ratingCount === "number" && Number.isInteger(place.ratingCount)
-    ? Math.min(10_000_000, Math.max(0, place.ratingCount))
-    : null;
-  const website = safeHttpUrl(place.website);
-  const mapsUrl = safeHttpUrl(place.mapsUrl);
-  const address = typeof place.address === "string" ? place.address.trim().slice(0, 500) : null;
-  const phone = typeof place.phone === "string" ? place.phone.trim().slice(0, 60) : null;
-
+  // Google Maps Place IDs are exempt from Google's caching restrictions.
+  // Do not persist business names, addresses, phone numbers, websites, or ratings from Places.
   const metadata = {
     google_place_id: place.id,
-    google_maps_url: mapsUrl,
-    google_rating: rating,
-    google_rating_count: ratingCount,
   };
 
   const { data: existingLead, error: duplicateCheckError } = await supabase
@@ -196,10 +184,10 @@ export async function saveLead(place: PlaceResult): Promise<{ ok: boolean; messa
 
   const { error: insertError } = await supabase.from("leads").insert({
     workspace_id: workspace.id,
-    business_name: place.name.trim(),
-    website,
-    phone,
-    address,
+    business_name: "Google Place",
+    website: null,
+    phone: null,
+    address: null,
     source: "google_places",
     status: "new",
     metadata,
