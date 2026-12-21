@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import AppSidebar from "@/components/app-sidebar";
 import AuditButton from "@/app/audits/audit-button";
 
 export const metadata: Metadata = {
@@ -80,24 +81,10 @@ export default async function ProspectsPage() {
   }));
 
   return (
-    <main className="min-h-screen">
-      <header className="border-b border-white/10 bg-[#0c1220]/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-3 no-underline">
-            <span className="grid size-9 place-items-center rounded-xl bg-violet-500 text-base font-black text-white">L</span>
-            <span className="text-sm font-bold text-white">LeadPilot <span className="text-violet-300">AI</span></span>
-          </Link>
-          <nav className="flex items-center gap-4 text-xs">
-            <Link href="/" className="text-slate-400 transition hover:text-white">Overview</Link>
-            <Link href="/find-leads" className="text-slate-400 transition hover:text-white">Find leads</Link>
-            <Link href="/audits" className="text-slate-400 transition hover:text-white">Website audits</Link>
-            <span className="font-semibold text-violet-200">Prospects</span>
-            <span className="hidden max-w-48 truncate text-slate-500 sm:inline">{user.email}</span>
-          </nav>
-        </div>
-      </header>
+    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <AppSidebar active="prospects" email={user.email} />
 
-      <section className="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
+      <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Your pipeline</div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -166,7 +153,7 @@ export default async function ProspectsPage() {
         <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.025] p-4 text-[11px] leading-5 text-slate-500">
           Business names and contact details are fetched live from Google Maps and are not stored in your database. LeadPilot stores the exempt Google Place ID so details can be retrieved when you view your prospects. <span translate="no">Google Maps</span>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }
