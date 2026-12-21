@@ -81,22 +81,22 @@ export default async function ProspectsPage() {
   }));
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
       <AppSidebar active="prospects" email={user.email} />
 
-      <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Your pipeline</div>
+      <main className="lp-main">
+        <div className="lp-eyebrow">Your pipeline</div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Saved prospects.</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
+            <h1 className="lp-title">Saved prospects.</h1>
+            <p className="lp-subtitle">
               Your saved businesses, with current details retrieved from Google Maps when you open this page.
             </p>
           </div>
-          <Link href="/find-leads" className="rounded-xl bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-400">＋ Find more leads</Link>
+          <Link href="/find-leads" className="lp-button lp-button-primary">＋ Find more leads</Link>
         </div>
 
-        <div className="mt-7 flex items-center justify-between rounded-xl border border-white/10 bg-[#111827]/70 px-5 py-4">
+        <div className="mt-7 flex items-center justify-between rounded-xl border border-white/10 bg-[#111c2e]/80 px-5 py-4">
           <div>
             <div className="text-xs text-slate-400">Saved prospects</div>
             <div className="mt-1 text-2xl font-semibold text-white">{savedLeads.length}</div>
@@ -114,7 +114,7 @@ export default async function ProspectsPage() {
           <div className="mt-5 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
             <h2 className="text-lg font-semibold text-white">Your prospect list is empty</h2>
             <p className="mt-2 text-sm text-slate-400">Search for businesses and save the ones you want to follow up with.</p>
-            <Link href="/find-leads" className="mt-5 inline-flex rounded-xl bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-400">Find leads</Link>
+            <Link href="/find-leads" className="mt-5 inline-flex lp-button lp-button-primary">Find leads</Link>
           </div>
         )}
 
@@ -125,7 +125,7 @@ export default async function ProspectsPage() {
               ? details?.displayName?.text ?? "Business details unavailable"
               : lead.business_name;
             return (
-              <article key={lead.id} className="rounded-2xl border border-white/10 bg-[#111827]/75 p-5">
+              <article key={lead.id} className="lp-card p-5">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <h2 className="font-semibold text-white">{name}</h2>
