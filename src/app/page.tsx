@@ -33,7 +33,7 @@ export default async function Home() {
   const firstName = user.email?.split("@")[0] ?? "there";
 
   return (
-    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="lp-shell lp-app-grid">
       <AppSidebar active="overview" email={user.email} />
       <main className="lp-main">
         <header className="flex flex-wrap items-start justify-between gap-5">
