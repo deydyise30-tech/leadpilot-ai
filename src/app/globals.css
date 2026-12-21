@@ -207,11 +207,11 @@ p { line-height: var(--lp-leading-relaxed); }
 }
 
 /* Fluid overrides for legacy one-off type-size utilities during migration. */
-.text-\\[8px\\] { font-size: clamp(.55rem, .52rem + .08vw, .62rem); }
-.text-\\[9px\\] { font-size: clamp(.58rem, .55rem + .1vw, .66rem); }
-.text-\\[10px\\] { font-size: var(--lp-text-2xs); }
-.text-\\[11px\\] { font-size: var(--lp-text-xs); }
-.text-\\[13px\\] { font-size: clamp(.78rem, .74rem + .18vw, .86rem); }
-.text-\\[15px\\] { font-size: clamp(.9rem, .86rem + .2vw, .98rem); }
+[class~="text-[8px]"] { font-size: clamp(.55rem, .52rem + .08vw, .62rem); }
+[class~="text-[9px]"] { font-size: clamp(.58rem, .55rem + .1vw, .66rem); }
+[class~="text-[10px]"] { font-size: var(--lp-text-2xs); }
+[class~="text-[11px]"] { font-size: var(--lp-text-xs); }
+[class~="text-[13px]"] { font-size: clamp(.78rem, .74rem + .18vw, .86rem); }
+[class~="text-[15px]"] { font-size: clamp(.9rem, .86rem + .2vw, .98rem); }
 
 .lp-label > .lp-input { display: block; margin-top: .5rem; }
