@@ -213,3 +213,5 @@ p { line-height: var(--lp-leading-relaxed); }
 .text-\\[11px\\] { font-size: var(--lp-text-xs); }
 .text-\\[13px\\] { font-size: clamp(.78rem, .74rem + .18vw, .86rem); }
 .text-\\[15px\\] { font-size: clamp(.9rem, .86rem + .2vw, .98rem); }
+
+.lp-label > .lp-input { display: block; margin-top: .5rem; }
