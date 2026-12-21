@@ -1,6 +1,6 @@
 # LeadPilot AI
 
-A lead-generation and website-auditing workspace for discovering local businesses and managing prospects.\n\n**Current release: v0.2.0** — unified dashboard design system and release-version display. The application version is read from `package.json`; bump that version for each release and the sidebar/dashboard labels update automatically.
+A lead-generation and website-auditing workspace for discovering local businesses and managing prospects.\n\n**Current release: v0.2.1** — global fluid design tokens, responsive typography, shared component primitives, and unified dashboard styling. The application version is read from `package.json`; bump that version for each release and the sidebar/dashboard labels update automatically.
 
 ## Current foundation
 
