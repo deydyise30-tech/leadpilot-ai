@@ -51,19 +51,19 @@ export default async function AuditsPage() {
   const audits = (data ?? []) as AuditRecord[];
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="lp-shell min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
       <AppSidebar active="audits" email={user.email} />
 
-      <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Website intelligence</div>
+      <main className="lp-main">
+        <div className="lp-eyebrow">Website intelligence</div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Website audit reports.</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
+            <h1 className="lp-title">Website audit reports.</h1>
+            <p className="lp-subtitle">
               Mobile Lighthouse audits for performance, SEO, accessibility, and best practices. Start an audit from any saved prospect.
             </p>
           </div>
-          <Link href="/prospects" className="rounded-xl bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-400">Choose a prospect</Link>
+          <Link href="/prospects" className="lp-button lp-button-primary">Choose a prospect</Link>
         </div>
 
         {error && (
@@ -76,13 +76,13 @@ export default async function AuditsPage() {
           <div className="mt-6 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
             <h2 className="text-lg font-semibold text-white">No website audits yet</h2>
             <p className="mt-2 text-sm text-slate-400">Open Prospects, choose a business with a website, and run its first audit.</p>
-            <Link href="/prospects" className="mt-5 inline-flex rounded-xl bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-400">Go to prospects</Link>
+            <Link href="/prospects" className="mt-5 inline-flex lp-button lp-button-primary">Go to prospects</Link>
           </div>
         )}
 
         <div className="mt-6 grid gap-4">
           {audits.map((audit) => (
-            <article key={audit.id} className="rounded-2xl border border-white/10 bg-[#111827]/75 p-5 sm:p-6">
+            <article key={audit.id} className="lp-card p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="break-all text-sm font-semibold text-white">{audit.url}</h2>
