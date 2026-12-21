@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Gauge } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Website Audits",
@@ -64,7 +64,7 @@ export default async function AuditsPage() {
               Mobile Lighthouse audits for performance, SEO, accessibility, and best practices. Start an audit from any saved prospect.
             </p>
           </div>
-          <Link href="/prospects" className="lp-button lp-button-primary">Choose a prospect</Link>
+          <Link href="/prospects" className="lp-button lp-button-primary"><Gauge size={15} /> Choose a prospect</Link>
         </div>
 
         {error && (
