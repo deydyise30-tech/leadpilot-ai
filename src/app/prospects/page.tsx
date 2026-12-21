@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import AuditButton from "@/app/audits/audit-button";
 
 export const metadata: Metadata = {
   title: "Prospects",
@@ -89,6 +90,7 @@ export default async function ProspectsPage() {
           <nav className="flex items-center gap-4 text-xs">
             <Link href="/" className="text-slate-400 transition hover:text-white">Overview</Link>
             <Link href="/find-leads" className="text-slate-400 transition hover:text-white">Find leads</Link>
+            <Link href="/audits" className="text-slate-400 transition hover:text-white">Website audits</Link>
             <span className="font-semibold text-violet-200">Prospects</span>
             <span className="hidden max-w-48 truncate text-slate-500 sm:inline">{user.email}</span>
           </nav>
@@ -152,6 +154,7 @@ export default async function ProspectsPage() {
                   </div>
                   <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                     <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">{lead.status}</span>
+                    <AuditButton leadId={lead.id} />
                     <span className="text-[10px] text-slate-500">{new Date(lead.created_at).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}</span>
                   </div>
                 </div>
