@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const navigation = [
   { label: "Overview", icon: "◫", active: true },
   { label: "Find leads", icon: "⌕", active: false },
@@ -15,13 +17,13 @@ export default function Home() {
   return (
     <main className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="flex flex-col border-b border-white/10 bg-[#0c1220]/80 px-5 py-5 lg:min-h-screen lg:border-b-0 lg:border-r">
-        <a href="/" className="flex items-center gap-3 px-2 no-underline">
+        <Link href="/" className="flex items-center gap-3 px-2 no-underline">
           <span className="grid size-10 place-items-center rounded-xl bg-violet-500 text-lg font-black text-white shadow-lg shadow-violet-950/40">L</span>
           <span>
             <span className="block text-base font-bold tracking-tight text-white">LeadPilot <span className="text-violet-300">AI</span></span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Prospecting workspace</span>
           </span>
-        </a>
+        </Link>
 
         <div className="mt-10 hidden text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 lg:block">Workspace</div>
         <nav aria-label="Main navigation" className="mt-3 flex gap-2 overflow-x-auto lg:flex-col">
