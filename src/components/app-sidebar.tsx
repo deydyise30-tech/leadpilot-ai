@@ -1,4 +1,12 @@
 import Link from "next/link";
+import {
+  Gauge,
+  LayoutDashboard,
+  LogOut,
+  Search,
+  Sparkles,
+  UsersRound,
+} from "lucide-react";
 import { signOut } from "@/app/auth/actions";
 
 type AppSidebarProps = {
@@ -7,10 +15,10 @@ type AppSidebarProps = {
 };
 
 const navigation = [
-  { id: "overview", label: "Overview", icon: "◫", href: "/" },
-  { id: "find-leads", label: "Find leads", icon: "⌕", href: "/find-leads", badge: "NEW" },
-  { id: "audits", label: "Website audits", icon: "◎", href: "/audits" },
-  { id: "prospects", label: "Prospects", icon: "♧", href: "/prospects" },
+  { id: "overview", label: "Overview", icon: LayoutDashboard, href: "/" },
+  { id: "find-leads", label: "Find leads", icon: Search, href: "/find-leads", badge: "NEW" },
+  { id: "audits", label: "Website audits", icon: Gauge, href: "/audits" },
+  { id: "prospects", label: "Prospects", icon: UsersRound, href: "/prospects" },
 ] as const;
 
 export default function AppSidebar({ active, email }: AppSidebarProps) {
@@ -28,6 +36,7 @@ export default function AppSidebar({ active, email }: AppSidebarProps) {
       <nav aria-label="Main navigation" className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:mt-3 lg:flex-col lg:overflow-visible lg:pb-0">
         {navigation.map((item) => {
           const isActive = active === item.id;
+          const Icon = item.icon;
           return (
             <Link
               key={item.id}
@@ -35,7 +44,7 @@ export default function AppSidebar({ active, email }: AppSidebarProps) {
               aria-current={isActive ? "page" : undefined}
               className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition lg:py-3 lg:text-sm ${isActive ? "bg-violet-500/15 font-semibold text-violet-200 ring-1 ring-inset ring-violet-400/20" : "text-slate-400 hover:bg-white/5 hover:text-white"}`}
             >
-              <span className="w-5 text-center text-lg">{item.icon}</span>
+              <Icon aria-hidden="true" size={18} strokeWidth={1.8} className="shrink-0" />
               {item.label}
               {"badge" in item && <span className="ml-1 rounded-md bg-violet-500/20 px-1.5 py-0.5 text-[9px] font-bold text-violet-200 lg:ml-auto">{item.badge}</span>}
             </Link>
@@ -44,7 +53,10 @@ export default function AppSidebar({ active, email }: AppSidebarProps) {
       </nav>
 
       <div className="mt-auto hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 lg:block">
-        <div className="text-xs font-semibold text-white">Your workspace is ready</div>
+        <div className="flex items-center gap-2 text-xs font-semibold text-white">
+          <Sparkles aria-hidden="true" size={15} className="text-violet-300" />
+          Your workspace is ready
+        </div>
         <p className="mt-2 text-xs leading-5 text-slate-400">Find businesses, review website opportunities, and build your prospect pipeline.</p>
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
           <div className="h-full w-3/4 rounded-full bg-violet-400" />
@@ -59,7 +71,10 @@ export default function AppSidebar({ active, email }: AppSidebarProps) {
           <div className="max-w-[190px] truncate text-[10px] text-slate-500">{email ?? "Signed in"}</div>
         </div>
         <form action={signOut}>
-          <button type="submit" className="text-[10px] font-semibold text-slate-400 transition hover:text-white">Sign out</button>
+          <button type="submit" aria-label="Sign out" title="Sign out" className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-[10px] font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+            <LogOut aria-hidden="true" size={15} />
+            <span>Sign out</span>
+          </button>
         </form>
       </div>
     </aside>
