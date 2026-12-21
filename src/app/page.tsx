@@ -6,7 +6,6 @@ import {
   Sparkles,
   UsersRound,
   CheckCircle2,
-  CircleDot,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import AppSidebar from "@/components/app-sidebar";
@@ -74,7 +73,7 @@ export default async function Home() {
               <span className="rounded-full border border-emerald-400/15 bg-emerald-400/[0.07] px-3 py-1.5 text-[10px] font-bold text-emerald-300">4 of 4 core tools</span>
             </div>
             <div className="mt-6 space-y-1">
-              {milestones.map((item, index) => (
+              {milestones.map((item) => (
                 <div key={item.title} className="flex gap-3 rounded-xl px-2 py-3 transition hover:bg-white/[0.025]">
                   <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-300">
                     <CheckCircle2 size={16} />
